@@ -19,7 +19,8 @@ export default function Modal({ title, children, onClose }: { title?: string; ch
 }
 
 const styles = StyleSheet.create({
-    backdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.4)', justifyContent: 'center', alignItems: 'center' },
+    
+    backdrop: { flex: 1, backgroundColor: '#66000000', justifyContent: 'center', alignItems: 'center' },
     sheet: { backgroundColor: themeFile.colors.white, borderRadius: 8, padding: 16, width: '90%', maxWidth: 420 },
     header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 },
     title: { fontWeight: '600' }

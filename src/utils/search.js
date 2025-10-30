@@ -3,7 +3,7 @@ function filterProviders(providers, filters) {
     const loc = (filters.location || '').trim().toLowerCase()
     var custom = (filters.customConditions || []).map(function (c) { return (c || '').trim().toLowerCase() }).filter(Boolean)
 
-    // filter by location first
+    
     var byLoc = providers
     if (loc !== '') {
         byLoc = providers.filter(function (p) { return [p.city, p.state, p.zip].join(' ').toLowerCase().includes(loc) })
@@ -17,7 +17,7 @@ function filterProviders(providers, filters) {
         })
     }
 
-    // use fuse if available
+    
     var Fuse
     try { Fuse = require('fuse.js') } catch (e) { Fuse = null }
 
@@ -31,7 +31,7 @@ function filterProviders(providers, filters) {
         })
     }
 
-    // fallback: token match
+    
     var tokens = q === '' ? [] : q.split(/\s+/).filter(Boolean)
     return byLoc.filter(function (p) {
         var hay = [p.name, p.specialty].concat(p.conditions || []).join(' ').toLowerCase()

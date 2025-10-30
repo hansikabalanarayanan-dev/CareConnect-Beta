@@ -50,7 +50,7 @@ function SettingsScreenWrapper({ navigation }: { navigation: any }) {
 
 export default function AppTabs() {
   const { t, i18n } = useTranslation();
-  // key the navigator on current language so tab labels update when language changes
+  
   return (
     <AnyTab.Navigator
       key={i18n.language}

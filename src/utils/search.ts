@@ -6,7 +6,7 @@ export function filterProviders(providers: Provider[], filters: Filters) {
     const loc = (filters.location || '').trim().toLowerCase()
     const custom = (filters.customConditions || []).map(c => c.trim().toLowerCase()).filter(Boolean)
 
-    // First filter by location if provided
+    
     let byLoc = providers
     if (loc !== '') {
         byLoc = providers.filter(p => [p.city, p.state, p.zip].join(' ').toLowerCase().includes(loc))

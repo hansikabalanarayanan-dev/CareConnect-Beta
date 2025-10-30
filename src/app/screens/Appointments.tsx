@@ -10,6 +10,7 @@ import {
   KeyboardAvoidingView,
   Platform,
   Keyboard,
+  StatusBar,
 } from "react-native";
 import { Calendar } from "react-native-calendars";
 import * as Notifications from "expo-notifications";
@@ -60,7 +61,6 @@ export default function AppointmentsScreen() {
 
   useEffect(() => {
     (async () => {
-      // load saved appointments from AsyncStorage
       try {
         const raw = await AsyncStorage.getItem(STORAGE_KEY);
         if (raw) {
@@ -69,7 +69,6 @@ export default function AppointmentsScreen() {
           setMarkedDates(buildMarkedDates(parsed));
         }
       } catch (e) {
-        // ignore parse errors
       }
 
       if (Device.isDevice) {
@@ -158,7 +157,6 @@ export default function AppointmentsScreen() {
         trigger: { type: "timeInterval", seconds: secondsUntilTrigger } as any,
       });
     } catch (e) {
-      // ignore errors in Expo Go
     }
   };
 
@@ -191,14 +189,12 @@ export default function AppointmentsScreen() {
     setTime("");
   };
 
-  // Save appointments and update calendar marks when the list changes.
   useEffect(() => {
     try {
       AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(appointments));
     } catch (e) {
-      // ignore storage errors
     }
-    // baseline marked dates from appointments — only update state when different
+
     const md = buildMarkedDates(appointments);
     const serialized = JSON.stringify(md);
     if (lastMarkedDatesJson.current !== serialized) {
@@ -207,7 +203,6 @@ export default function AppointmentsScreen() {
     }
   }, [appointments]);
 
-  // Debounced preview marking: update calendar preview only after user stops typing
   useEffect(() => {
     if (previewDebounceRef.current) {
       clearTimeout(previewDebounceRef.current);
@@ -234,16 +229,38 @@ export default function AppointmentsScreen() {
     };
   }, [date, appointments]);
 
-  const AppointmentCard = React.memo(({ item }: { item: Appointment }) => (
+  const AppointmentCard = React.memo(({ item, onDelete }: { item: Appointment; onDelete: (id: string) => void }) => (
     <View style={styles.card}>
-      <Text style={styles.provider}>{item.provider}</Text>
+      <View style={styles.cardHeader}>
+        <Text style={styles.provider}>{item.provider}</Text>
+        <TouchableOpacity
+          accessibilityLabel={t("deleteAppointment") || "Delete appointment"}
+          onPress={() => {
+            Alert.alert(
+              t("deleteConfirmTitle") || "Delete appointment",
+              t("deleteConfirmBody") || "Are you sure you want to remove this appointment?",
+              [
+                { text: t("cancel") || "Cancel", style: "cancel" as any },
+                { text: t("delete") || "Delete", style: "destructive" as any, onPress: () => onDelete(item.id) },
+              ]
+            );
+          }}
+          style={styles.deleteButton}
+        >
+          <Text style={styles.deleteText}>✕</Text>
+        </TouchableOpacity>
+      </View>
       <Text style={styles.datetime}>{item.date} • {item.time}</Text>
     </View>
   ));
 
-  const renderItem = useCallback(({ item }: { item: Appointment }) => {
-    return <AppointmentCard item={item} />;
+  const handleDeleteAppointment = useCallback((id: string) => {
+    setAppointments((prev) => prev.filter((a) => a.id !== id));
   }, []);
+
+  const renderItem = useCallback(({ item }: { item: Appointment }) => {
+    return <AppointmentCard item={item} onDelete={handleDeleteAppointment} />;
+  }, [handleDeleteAppointment]);
 
   const handleDatePress = useCallback(() => {
     setShowDatePicker(true);
@@ -281,8 +298,6 @@ export default function AppointmentsScreen() {
   }, []);
 
   const header = useMemo(() => (
-    // Use padding on iOS to shift content — on Android avoid the 'height' behavior which
-    // can cause larger layout jumps when the keyboard opens.
     <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} keyboardVerticalOffset={Platform.OS === "ios" ? 60 : 20}>
       <View>
         <Text style={styles.title}>{t("myAppointments") || "My Appointments"}</Text>
@@ -308,7 +323,6 @@ export default function AppointmentsScreen() {
         <View style={styles.form}>
           <TextInput placeholder={t("providerName") || "Provider Name"} value={provider} onChangeText={setProvider} style={styles.input} returnKeyType="done" onSubmitEditing={() => Keyboard.dismiss()} />
 
-          {/* Date entry: single entry point */}
           {DateTimePicker ? (
             <>
               <TouchableOpacity style={[styles.input, styles.pickerButton]} onPress={handleDatePress}>
@@ -350,7 +364,6 @@ export default function AppointmentsScreen() {
             </>
           )}
 
-          {/* Time entry: single entry point */}
           {DateTimePicker ? (
             <>
               <TouchableOpacity style={[styles.input, styles.pickerButton]} onPress={handleTimePress}>
@@ -400,19 +413,20 @@ export default function AppointmentsScreen() {
   ), [markedDates, provider, date, time, showDatePicker, showTimePicker, t]);
 
   return (
-    <View style={styles.container}>
-      {header}
-      <FlatList
-        ref={(ref) => { flatListRef.current = ref; }}
-        data={appointments}
-        renderItem={renderItem}
-        keyExtractor={(item) => item.id}
-        ItemSeparatorComponent={() => <View style={{ height: 10 }} />}
-        keyboardShouldPersistTaps="always"
-        keyboardDismissMode="none"
-        contentContainerStyle={{ paddingBottom: 120 }}
-      />
-    </View>
+    <FlatList
+      ref={(ref) => { flatListRef.current = ref; }}
+      data={appointments}
+      renderItem={renderItem}
+      keyExtractor={(item) => item.id}
+      ItemSeparatorComponent={() => <View style={{ height: 10 }} />}
+      keyboardShouldPersistTaps="always"
+      keyboardDismissMode="none"
+      contentContainerStyle={{ paddingBottom: 140, paddingVertical: 70, paddingHorizontal: 20 }}
+      bounces={true}
+      overScrollMode={'always'}
+      ListHeaderComponent={header}
+      style={{ flex: 1, backgroundColor: themeFile.colors.white }}
+    />
   );
 }
 
@@ -478,7 +492,7 @@ const styles = StyleSheet.create({
   provider: {
     fontSize: 18,
     fontWeight: "600",
-    color: themeFile.colors.primary,
+    color: themeFile.colors.text,
   },
   datetime: {
     fontSize: 14,
@@ -540,5 +554,22 @@ const styles = StyleSheet.create({
     width: 0,
     padding: 0,
     margin: 0,
+  },
+  cardHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 6,
+  },
+  deleteButton: {
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 12,
+    backgroundColor: themeFile.colors.bg,
+  },
+  deleteText: {
+    color: themeFile.colors.muted,
+    fontWeight: '700',
+    fontSize: 14,
   },
 });

@@ -51,12 +51,12 @@ export const Hero: React.FC<Props> = ({ onSearch }) => {
         onChangeText={setLocation}
       />
 
-      {/* Use My Location */}
+      {}
       <TouchableOpacity style={styles.locationBtn} onPress={handleUseLocation}>
         <Text style={styles.locationText}>Use My Location</Text>
       </TouchableOpacity>
 
-      {/* Search Button */}
+      {}
       <Button
         mode="contained"
         onPress={() => onSearch({ query: specialty, location })}

@@ -8,6 +8,8 @@ import {
   Alert,
   Switch,
   ScrollView,
+  Platform,
+  StatusBar,
 } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as SecureStore from "expo-secure-store";
@@ -30,7 +32,7 @@ export default function SettingsScreen({ navigation }: SettingsScreenProps) {
   const [notificationsEnabled, setNotificationsEnabled] = useState<boolean>(true);
   const [language, setLanguage] = useState<string>(i18n.language || "en");
 
-  // language dropdown uses default rendering (no programmatic scroll)
+  
 
   React.useEffect(() => {
     (async () => {
@@ -39,7 +41,7 @@ export default function SettingsScreen({ navigation }: SettingsScreenProps) {
         if (userJson) {
           const user = JSON.parse(userJson);
           setUsername(user.username || "");
-          // load password from secure store
+          
           const stored = await SecureStore.getItemAsync("userPassword");
           setPassword(stored || "");
           setHealthData(user.healthData || "");
@@ -65,9 +67,9 @@ export default function SettingsScreen({ navigation }: SettingsScreenProps) {
       user.username = username;
       user.healthData = healthData;
       user.language = language;
-      // save only non-sensitive profile data in AsyncStorage
+      
       await AsyncStorage.setItem("user", JSON.stringify(user));
-      // save password securely
+      
       if (password) await SecureStore.setItemAsync("userPassword", password);
       Alert.alert(t("savedTitle") || "✅ Saved", t("savedBody") || "Your profile information was saved successfully!");
     } catch (error) {
@@ -100,7 +102,7 @@ export default function SettingsScreen({ navigation }: SettingsScreenProps) {
         text: t("signOut") || "Sign Out",
         onPress: async () => {
           try {
-            // Remove only the auth token on sign-out so the saved username stays.
+            
             await AsyncStorage.removeItem("userToken");
             navigation.replace("Welcome");
           } catch (error) {
@@ -112,14 +114,10 @@ export default function SettingsScreen({ navigation }: SettingsScreenProps) {
   };
 
   return (
-    <ScrollView style={styles.container}>
+    <ScrollView style={styles.container} contentContainerStyle={{ paddingBottom: 40 }}>
       <Text style={styles.title}>{t("settings") || "Settings"}</Text>
 
-      <TouchableOpacity style={[styles.option, { marginBottom: 16 }]} onPress={() => navigation.navigate('Privacy')}>
-        <Text style={styles.optionText}>{t('privacy') || 'Privacy & Data'}</Text>
-      </TouchableOpacity>
-
-      {/* Profile Section */}
+      {}
       <TouchableOpacity style={styles.option} onPress={() => toggleDropdown("profile")}>
         <Text style={styles.optionText}>👤 {t("profile") || "Profile"}</Text>
       </TouchableOpacity>
@@ -158,7 +156,7 @@ export default function SettingsScreen({ navigation }: SettingsScreenProps) {
         </View>
       )}
 
-      {/* Notifications Section */}
+      {}
       <TouchableOpacity style={styles.option} onPress={() => toggleDropdown("notifications")}>
         <Text style={styles.optionText}>🔔 {t("notifications") || "Notifications"}</Text>
       </TouchableOpacity>
@@ -176,7 +174,7 @@ export default function SettingsScreen({ navigation }: SettingsScreenProps) {
         </View>
       )}
 
-      {/* Privacy Section*/}
+      {}
       <TouchableOpacity style={styles.option} onPress={() => toggleDropdown("privacy")}>
         <Text style={styles.optionText}>🔒 {t("privacy") || "Privacy"}</Text>
       </TouchableOpacity>
@@ -207,7 +205,7 @@ export default function SettingsScreen({ navigation }: SettingsScreenProps) {
         </View>
       )}
 
-      {/* Language Section */}
+      {}
       <TouchableOpacity style={styles.option} onPress={() => toggleDropdown("language")}>
         <Text style={styles.optionText}>🌐 {t("changeLanguage") || "Change Language"}</Text>
       </TouchableOpacity>
@@ -230,7 +228,7 @@ export default function SettingsScreen({ navigation }: SettingsScreenProps) {
         </View>
       )}
 
-      {/* Sign Out Button */}
+      {}
       <TouchableOpacity style={styles.signOutButton} onPress={handleSignOut}>
         <Text style={styles.signOutText}>{t("signOut") || "Sign Out"}</Text>
       </TouchableOpacity>
@@ -242,7 +240,8 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: themeFile.colors.bg,
-    paddingVertical: 70,
+    paddingTop: Platform.OS === 'android' ? (StatusBar.currentHeight || 24) + 16 : 80,
+    paddingBottom: 20,
     paddingHorizontal: 20,
   },
   title: {

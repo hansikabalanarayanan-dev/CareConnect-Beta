@@ -12,10 +12,10 @@ type TopNavProps = {
 export default function TopNav({ onLoginPress, onSignUpPress, onLanguagePress }: TopNavProps) {
   return (
     <View style={styles.container}>
-      {/* Left: App Title */}
+      {}
       <Text style={styles.title}>CareConnect</Text>
 
-      {/* Right: Buttons */}
+      {}
       <View style={styles.rightContainer}>
         <TouchableOpacity style={styles.button} onPress={onLoginPress ?? (() => console.log("Login pressed"))}>
           <Text style={styles.buttonText}>Log In</Text>
@@ -41,7 +41,8 @@ const styles = StyleSheet.create({
     padding: 16,
     backgroundColor: themeFile.colors.white,
     elevation: 4,
-    shadowColor: "rgba(0,0,0,0.08)",
+    
+    shadowColor: "#14000000",
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.08,
     shadowRadius: 6,

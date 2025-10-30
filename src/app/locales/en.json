@@ -4,7 +4,7 @@
     "signupTitle": "Create an account",
     "signupIntro": "Create your account and choose your preferred language to get started.",
     "welcomeIntro": "Find healthcare providers who understand you. Care Connect helps you find equitable, affordable care.",
-    "landingIntro": "Find healthcare providers who understand you. Enter any fields below to search.",
+    "landingIntro": "Find healthcare providers who understand you. All providers in our database accept Medicare and Medicaid and offer translation services in many languages. Enter a specialty in the field below to search.",
     "findProviders": "Find healthcare providers who understand you. Enter any fields below to search.",
     "insurance": "Insurance",
     "specialty": "Specialty",
@@ -112,5 +112,38 @@
     "enterUsernamePassword": "Please enter both username and password.",
     "loginFailed": "Login failed. Try again.",
     "loginFailedNoUser": "No account found. Please sign up first.",
-    "signupFailed": "Sign up failed. Try again."
+    "signupFailed": "Sign up failed. Try again.",
+    "searchResults": "Search Results",
+    "resultsCount": "{{count}} results",
+    "moreInfo": "More info",
+    "noExtraInfo": "No additional information",
+    "yes": "Yes",
+    "no": "No",
+    "label": {
+        "name": "Name",
+        "specialty": "Specialty",
+        "address": "Address",
+        "id": "ID",
+        "npi": "NPI",
+        "city": "City",
+        "state": "State",
+        "phone": "Phone",
+        "email": "Email",
+        "website": "Website",
+        "accepts_insurance": "Accepts insurance",
+        "translation_services": "Translation services"
+    },
+    "specialties": {
+        "family_medicine": "Family Medicine",
+        "pediatrics": "Pediatrics",
+        "internal_medicine": "Internal Medicine",
+        "psychiatry": "Psychiatry",
+        "obstetrics_gynecology": "Obstetrics & Gynecology",
+        "nurse_practitioner": "Nurse Practitioner",
+        "physician_assistant": "Physician Assistant",
+        "social_worker": "Social Worker",
+        "clinic_center": "Clinic/Center",
+        "dermatology": "Dermatology",
+        "pharmacist": "Pharmacist"
+    }
 }
