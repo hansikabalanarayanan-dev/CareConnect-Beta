@@ -25,13 +25,6 @@ export default function Home() {
       <Button title="Use My Location" />
       <Button title="SEARCH" />
 
-      {/* How it works */}
-      <View style={{ marginTop: 30 }}>
-        <Text style={{ fontSize: 18, fontWeight: "bold" }}>How it Works</Text>
-        <Text>1. Search for providers</Text>
-        <Text>2. Compare options</Text>
-        <Text>3. Get care easily</Text>
-      </View>
     </View>
   );
 }

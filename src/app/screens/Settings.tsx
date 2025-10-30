@@ -8,6 +8,8 @@ import {
   Alert,
   Switch,
   ScrollView,
+  Platform,
+  StatusBar,
 } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as SecureStore from "expo-secure-store";
@@ -112,12 +114,8 @@ export default function SettingsScreen({ navigation }: SettingsScreenProps) {
   };
 
   return (
-    <ScrollView style={styles.container}>
+    <ScrollView style={styles.container} contentContainerStyle={{ paddingBottom: 40 }}>
       <Text style={styles.title}>{t("settings") || "Settings"}</Text>
-
-      <TouchableOpacity style={[styles.option, { marginBottom: 16 }]} onPress={() => navigation.navigate('Privacy')}>
-        <Text style={styles.optionText}>{t('privacy') || 'Privacy & Data'}</Text>
-      </TouchableOpacity>
 
       {/* Profile Section */}
       <TouchableOpacity style={styles.option} onPress={() => toggleDropdown("profile")}>
@@ -242,7 +240,8 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: themeFile.colors.bg,
-    paddingVertical: 70,
+    paddingTop: Platform.OS === 'android' ? (StatusBar.currentHeight || 24) + 16 : 80,
+    paddingBottom: 20,
     paddingHorizontal: 20,
   },
   title: {

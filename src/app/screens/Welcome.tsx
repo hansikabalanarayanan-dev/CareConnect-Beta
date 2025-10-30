@@ -6,6 +6,7 @@ import {
   TouchableOpacity,
   StyleSheet,
   Alert,
+  Image,
 } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as SecureStore from "expo-secure-store";
@@ -49,7 +50,6 @@ export default function WelcomeScreen({ navigation }: Props) {
     })();
   }, []);
 
-  // Loads last saved username to prefill the login field.
   useEffect(() => {
     (async () => {
       try {
@@ -57,6 +57,11 @@ export default function WelcomeScreen({ navigation }: Props) {
         if (userJson) {
           const user = JSON.parse(userJson);
           if (user && user.username) setUsername(user.username);
+          try {
+            const storedPassword = await SecureStore.getItemAsync("userPassword");
+            if (storedPassword) setPassword(storedPassword);
+          } catch (e) {
+          }
         }
       } catch (err) {
         console.warn("Could not load saved username", err);
@@ -97,8 +102,12 @@ export default function WelcomeScreen({ navigation }: Props) {
 
   return (
     <View style={styles.container}>
+      <Image
+        source={require('../../../assets/images/logo.png')}
+        style={styles.logo}
+        resizeMode="contain"
+      />
       <Text style={styles.title}>{t("welcomeTitle") || "Welcome to Care Connect!"}</Text>
-      {username ? <Text style={styles.smallHint}>{t('lastSignedIn') || `Last signed in as: ${username}`}</Text> : null}
       <Text style={styles.subtitle}>
         {t("welcomeIntro") || "Find healthcare providers who understand you. Care Connect helps you find equitable, affordable care."}
       </Text>
@@ -198,5 +207,10 @@ const styles = StyleSheet.create({
     color: themeFile.colors.muted,
     marginBottom: 8,
     textAlign: 'center'
+  },
+  logo: {
+    width: 320,
+    height: 100,
+    marginBottom: 16,
   },
 });

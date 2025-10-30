@@ -41,7 +41,8 @@ const styles = StyleSheet.create({
     padding: 16,
     backgroundColor: themeFile.colors.white,
     elevation: 4,
-    shadowColor: "rgba(0,0,0,0.08)",
+    // rgba(0,0,0,0.08) -> hex with alpha (AARRGGBB) rounded: 0.08*255 ~= 20 -> 0x14
+    shadowColor: "#14000000",
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.08,
     shadowRadius: 6,

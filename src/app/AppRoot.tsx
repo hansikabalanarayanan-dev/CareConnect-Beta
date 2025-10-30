@@ -1,5 +1,5 @@
 import React from "react";
-import { View, Text, TouchableOpacity, StyleSheet, Alert } from "react-native";
+import { View, Text, TouchableOpacity, StyleSheet, Alert, Platform } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import {
   NavigationContainer,
@@ -12,16 +12,13 @@ import { I18nextProvider, useTranslation } from "react-i18next";
 import i18n from "./i18n";
 import themeFile from "../theme";
 
-// Screens
 import WelcomeScreen from "./screens/Welcome";
 import SignUpScreen from "./screens/SignupPage";
-import LandingPage from "../components/LandingPage";
+import LandingScreen from "./screens/LandingScreen";
 import ResourcesScreen from "./screens/Resources";
 import AppointmentsScreen from "./screens/Appointments";
 import SettingsScreen from "./screens/Settings";
-import PrivacyScreen from "./screens/Privacy";
 
-// Stack & Tab types
 type RootStackParamList = {
   Welcome: undefined;
   SignUp: undefined;
@@ -36,22 +33,18 @@ const Stack = createNativeStackNavigator<RootStackParamList>();
 const Tab = createBottomTabNavigator();
 const AnyTab: any = Tab;
 const AnyStack: any = Stack;
-
-// Navigation theme
 const navTheme = {
   ...NavDefaultTheme,
   colors: {
     ...NavDefaultTheme.colors,
-    background: themeFile.colors.primary,
-    card: themeFile.colors.primary,
-    text: themeFile.colors.white,
+    background: themeFile.colors.bg,
+    card: themeFile.colors.bg,
+    text: themeFile.colors.text,
   },
 };
 
-// Sign Out function
 const handleSignOut = async (navigation: any) => {
   try {
-    // Remove only the auth token on sign-out so the saved profile remains.
     await AsyncStorage.removeItem("userToken");
     navigation.replace("Welcome");
   } catch (error) {
@@ -59,33 +52,12 @@ const handleSignOut = async (navigation: any) => {
   }
 };
 
-// Wrapper for Settings to include Sign Out button
 function SettingsScreenWrapper({ navigation }: SettingsScreenProps) {
   const { t } = useTranslation();
 
   return (
     <View style={{ flex: 1, backgroundColor: themeFile.colors.bg }}>
       <SettingsScreen navigation={navigation} />
-      <TouchableOpacity
-        style={styles.signOutButton}
-        onPress={() =>
-          Alert.alert(
-            t("logoutAlertTitle") || "Sign Out",
-            t("logoutAlertMessage") || "Are you sure you want to sign out?",
-            [
-              { text: t("cancel") || "Cancel", style: "cancel" },
-              {
-                text: t("signOut") || "Sign Out",
-                onPress: () => handleSignOut(navigation),
-                style: "destructive",
-              },
-            ],
-            { cancelable: true }
-          )
-        }
-      >
-        <Text style={styles.signOutText}>{t("signOut") || "Sign Out"}</Text>
-      </TouchableOpacity>
     </View>
   );
 }
@@ -101,14 +73,16 @@ function AppTabs() {
         tabBarStyle: {
           backgroundColor: themeFile.colors.primary,
           borderTopWidth: 0,
-          height: 75,
-          paddingBottom: 8,
+          height: Platform.OS === 'ios' ? 80 : 60, 
+          paddingBottom: Platform.OS === 'ios' ? 18 : 6,
           borderTopLeftRadius: 15,
           borderTopRightRadius: 15,
           position: "absolute",
           left: 0,
           right: 0,
           bottom: 0,
+          elevation: 20,
+          zIndex: 20,
         },
         tabBarActiveTintColor: themeFile.colors.white,
         tabBarInactiveTintColor: themeFile.colors.light,
@@ -116,8 +90,8 @@ function AppTabs() {
       }}
     >
       <AnyTab.Screen
-        name="LandingPage"
-        component={LandingPage}
+        name="Home"
+        component={LandingScreen}
         options={{
           tabBarLabel: ({ color }: { color: string }) => (
             <Text style={{ color, fontSize: 12, fontWeight: '600' }}>{t("home")}</Text>
@@ -171,7 +145,6 @@ export default function AppRoot() {
         <AnyStack.Navigator screenOptions={{ headerShown: false }}>
           <AnyStack.Screen name="Welcome" component={WelcomeScreen} />
           <AnyStack.Screen name="SignUp" component={SignUpScreen} />
-          <AnyStack.Screen name="Privacy" component={PrivacyScreen} />
           <AnyStack.Screen name="AppTabs" component={AppTabs} />
         </AnyStack.Navigator>
       </NavigationContainer>
@@ -180,16 +153,4 @@ export default function AppRoot() {
 }
 
 const styles = StyleSheet.create({
-  signOutButton: {
-    margin: 20,
-    padding: 12,
-    backgroundColor: themeFile.colors.primary,
-    borderRadius: 8,
-    alignItems: "center",
-  },
-  signOutText: {
-    color: themeFile.colors.white,
-    fontWeight: "700",
-    fontSize: 16,
-  },
 });

@@ -17,7 +17,6 @@ type Props = NativeStackScreenProps<RootStackParamList, "SignUp">;
 export default function SignUpPage({ navigation }: Props) {
   const { t, i18n } = useTranslation();
 
-  // dynamic picker sizing to improve iOS wheel layout
   const pickerHeight = Platform.OS === "ios" ? 220 : 120;
   const overlayHeight = 44;
   const overlayTop = Math.round((pickerHeight - overlayHeight) / 2);
@@ -51,25 +50,10 @@ export default function SignUpPage({ navigation }: Props) {
     try {
       await AsyncStorage.setItem("userLanguage", langValue);
     } catch (e) {
-      // ignore storage errors
     }
     setPickerVisible(false);
   };
 
-  // Load saved username to prefill sign-up form.
-  React.useEffect(() => {
-    (async () => {
-      try {
-        const userJson = await AsyncStorage.getItem("user");
-        if (userJson) {
-          const user = JSON.parse(userJson);
-          if (user && user.username) setUsername(user.username);
-        }
-      } catch (err) {
-        console.warn("Could not load saved username", err);
-      }
-    })();
-  }, []);
 
   const handleCreateAccount = async () => {
     if (!username || !password) {
@@ -78,12 +62,6 @@ export default function SignUpPage({ navigation }: Props) {
     }
 
     try {
-      // Save non-sensitive profile in AsyncStorage and password in secure store
-      const user = { username, language: selectedLanguage };
-      await AsyncStorage.setItem("user", JSON.stringify(user));
-      await SecureStore.setItemAsync("userPassword", password);
-      await AsyncStorage.setItem("userToken", "loggedIn");
-
       navigation.reset({
         index: 0,
         routes: [{ name: "AppTabs" }],
@@ -101,7 +79,6 @@ export default function SignUpPage({ navigation }: Props) {
       </Text>
       {username ? <Text style={{ color: themeFile.colors.muted, marginBottom: 8 }}>{t('lastSignedIn') || `Last signed in as: ${username}`}</Text> : null}
 
-      {/* Trigger button for custom picker modal */}
       <TouchableOpacity style={[styles.pickerContainer, { height: 56 }]} onPress={openPicker}>
         <Text style={[styles.pickerLabel, { color: themeFile.colors.primary }]}>{languages.find((l) => l.value === selectedLanguage)?.label}</Text>
       </TouchableOpacity>
@@ -199,7 +176,7 @@ const styles = StyleSheet.create({
   },
   modalBackdrop: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.3)'
+    backgroundColor: '#4D000000'
   },
   modalCenter: {
     position: 'absolute',
