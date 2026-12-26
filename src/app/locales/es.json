@@ -4,7 +4,7 @@
     "signupTitle": "Crear una cuenta",
     "signupIntro": "Crea tu cuenta y elige tu idioma preferido para comenzar.",
     "welcomeIntro": "Encuentra proveedores de salud que te comprendan. Todos los proveedores de nuestra base de datos aceptan Medicare y Medicaid y ofrecen servicios de traducción en muchos idiomas. Ingresa una especialidad en el campo de abajo para buscar.",
-    "landingIntro": "Encuentra proveedores de salud que te comprendan. Todos los proveedores de nuestra base de datos aceptan Medicare y Medicaid y ofrecen servicios de traducción en muchos idiomas. Ingresa una especialidad en el campo de abajo para buscar.",
+    "landingIntro": "Encuentre atención médica en Carolina del Norte. Busque por especialidad, nombre de la clínica, ciudad o código postal. Llame antes de ir para preguntar por el seguro, el costo y los intérpretes.",
     "findProviders": "Encuentra proveedores de salud que te comprendan. Ingresa cualquier campo a continuación para buscar.",
     "insurance": "Seguro",
     "specialty": "Especialidad",
@@ -145,5 +145,23 @@
         "clinic_center": "Clínica/Centro",
         "dermatology": "Dermatología",
         "pharmacist": "Farmacéutico"
-    }
+    },
+    "delete": "Eliminar",
+    "deleteAppointment": "Eliminar cita",
+    "deleteConfirmTitle": "¿Eliminar esta cita?",
+    "deleteConfirmBody": "Esto no se puede deshacer.",
+    "close": "Cerrar",
+    "lastSignedIn": "Último inicio de sesión",
+    "noResults": "No hay resultados. Pruebe otra palabra o una ciudad cercana.",
+    "retry": "Intentar de nuevo",
+    "searchFailed": "La búsqueda no funcionó. Revise su conexión e intente de nuevo.",
+    "searchTimeout": "La búsqueda está tardando demasiado. Intente de nuevo.",
+    "privacyTitle": "Privacidad y datos",
+    "privacyIntro": "Esta aplicación guarda una pequeña cantidad de información en su teléfono.",
+    "privacyOutro": "Puede eliminar su cuenta en Configuración para borrarla. Los recordatorios se crean en su teléfono y no salen de él.",
+    "storedKeys": "Qué se guarda",
+    "storedUser": "Su nombre de usuario, su idioma y las notas de salud que escriba. Las notas de salud son privadas: no escriba nada que no quiera que lea alguien con su teléfono en la mano.",
+    "storedPassword": "Su contraseña, en el almacenamiento seguro del teléfono.",
+    "storedToken": "Un registro de que inició sesión.",
+    "storedAppointments": "Las citas que agregue."
 }

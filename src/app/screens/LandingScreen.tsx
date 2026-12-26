@@ -5,8 +5,6 @@ import * as Location from "expo-location";
 import { useTranslation } from "react-i18next";
 import themeFile from "../../theme";
 import { searchClinics } from "../../api/clinics";
-import specialtyMatcher from "../../utils/specialtyMatcher";
-import { normalizeCity } from "../../utils/locationNormalizer";
 export default function LandingScreen() {
     const { t, i18n } = useTranslation();
 
@@ -99,9 +97,11 @@ export default function LandingScreen() {
             const parts = location.split(',').map(p => p.trim());
             city = parts[0] || undefined;
             state = parts[1] || undefined;
+        } else if (location.trim()) {
+            city = location.trim();
         }
-        const mapped = specialtyMatcher.mapInputToCanonical(specialty) || mapSpecialtyInputToCanonical(specialty) || specialty;
-        const normalizedCity = city ? (normalizeCity(city) || city) : undefined;
+        const mapped = specialty;
+        const normalizedCity = city;
         performSearchWithQuery(mapped, normalizedCity, state);
     };
     const translateSpecialty = (spec?: string) => {
@@ -110,32 +110,6 @@ export default function LandingScreen() {
         const translated = t(`specialties.${key}`);
         if (translated && !translated.includes('specialties.')) return translated;
         return spec;
-    };
-
-    const localizedToEnglishSpecialty = useMemo(() => {
-        try {
-            const obj: any = t('specialties', { returnObjects: true });
-            const map = new Map<string, string>();
-            if (obj && typeof obj === 'object') {
-                Object.keys(obj).forEach((k) => {
-                    const localized = String(obj[k] || '').trim();
-                    if (!localized) return;
-                    const norm = localized.toLowerCase().replace(/[^\p{L}0-9]+/gu, '').trim();
-                    const enLabel = i18n.getResource('en', 'translation', `specialties.${k}`) || obj[k];
-                    map.set(norm, String(enLabel));
-                });
-            }
-            return map;
-        } catch (e) {
-            return new Map();
-        }
-    }, [t, i18n]);
-
-    const mapSpecialtyInputToCanonical = (input?: string) => {
-        if (!input) return input;
-        const normInput = String(input).toLowerCase().replace(/[^\p{L}0-9]+/gu, '').trim();
-        if (localizedToEnglishSpecialty.has(normInput)) return localizedToEnglishSpecialty.get(normInput) || input;
-        return input;
     };
 
     const renderModalRow = (labelKey: string, value: any) => {
@@ -156,7 +130,7 @@ export default function LandingScreen() {
             <View style={{ height: Platform.OS === 'android' ? (StatusBar.currentHeight || 24) : 40 }} />
             <Text style={styles.title}>{username ? t("welcome", { username }) : (t("welcome") || `Welcome${username ? `, ${username}` : ""}!`)}</Text>
             <Text style={styles.subtitle}>
-                {i18n.exists('landingIntro') ? t('landingIntro') : "Find healthcare providers who understand you. All providers in our database accept Medicare and Medicaid and offer translation services in many languages. Enter a specialty in the field below to search."}
+                {t('landingIntro')}
             </Text>
 
 
@@ -181,7 +155,7 @@ export default function LandingScreen() {
                                 city = loc;
                             }
                         }
-                        const mapped = specialtyMatcher.mapInputToCanonical(text) || mapSpecialtyInputToCanonical(text) || text;
+                        const mapped = text;
                         debounceRef.current = setTimeout(() => performSearchWithQuery(mapped, city, state), 300);
                     }}
                     returnKeyType="search"
@@ -207,8 +181,8 @@ export default function LandingScreen() {
                                 city = loc;
                             }
                         }
-                        const mapped = specialtyMatcher.mapInputToCanonical(specialty) || mapSpecialtyInputToCanonical(specialty) || specialty;
-                        const normalizedCity = city ? (normalizeCity(city) || city) : undefined;
+                        const mapped = specialty;
+                        const normalizedCity = city;
                         debounceRef.current = setTimeout(() => performSearchWithQuery(mapped, normalizedCity, state), 300);
                     }}
                     onSubmitEditing={handleSearchPress}
@@ -272,7 +246,7 @@ export default function LandingScreen() {
                         style={styles.resultRow}
                     >
                         <Text style={styles.resultName}>{item.name}</Text>
-                        <Text style={styles.resultMeta}>{item.specialty}</Text>
+                        <Text style={styles.resultMeta}>{[item.specialty, item.city].filter(Boolean).join(' · ')}</Text>
                     </TouchableOpacity>
                 )}
                 ListHeaderComponent={header}
