@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>CareConnect clinic finder</title>
+<meta name="claude:search" content="Clinic and doctor finder for North Carolina in English, Spanish, French, Russian, Arabic and Chinese. Search by plain words, city or ZIP code, see phone numbers, show an interpreter card at the front desk, and find official places to get help paying. Teal, cream and gold with rounded lettering.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;800&family=Figtree:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f2e9,#14201f);--ink:light-dark(#26262b,#f3efe4);--soft:light-dark(#55555b,#bfc4bb);--card:light-dark(#fff,#1e2d2c);--line:light-dark(#d8d2c4,#3a4b49);--teal:#1f6473;--link:light-dark(#1f6473,#8fd0d8);--gold:#f0b63a;--red:#df5238}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,'Noto Sans','Noto Sans Arabic','Noto Sans SC',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gabarito,Figtree,'Noto Sans Arabic','Noto Sans SC',sans-serif;line-height:1.08;margin:0;text-wrap:balance}h1{font-size:clamp(34px,6vw,52px);font-weight:800}h2{font-size:clamp(26px,4vw,36px);font-weight:800}h3{font-size:20px;font-weight:600}p{margin:0;max-width:66ch}
+.band{padding:clamp(26px,4vw,52px) max(5vw,16px)}.in{max-width:1120px;margin:0 auto}a{color:var(--link)}
+button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:44px}:focus-visible{outline:3px solid var(--red);outline-offset:2px}bdi{unicode-bidi:isolate}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.top{background:var(--teal);color:#fff}.bar{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between;align-items:center;margin-bottom:26px}.brand{display:flex;align-items:center;gap:10px;font:800 24px Gabarito,sans-serif}
+.langs{display:flex;flex-wrap:wrap;gap:4px}.langs button{background:none;border:0;border-radius:22px;padding:0 13px;font-weight:600}.langs button[aria-pressed=true]{background:#fff;color:#26262b}
+.lead{margin:12px 0 22px;font-size:18px}.ask{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr) auto;gap:10px;align-items:end}.ask label{font-weight:600;font-size:15px;display:grid;gap:5px}.ask input{width:100%;height:54px;padding:0 18px;border:0;border-radius:27px;background:#fff;color:#26262b;font-size:18px}.ask input::placeholder{color:#6b6b71}.go{height:54px;padding:0 30px;border:0;border-radius:27px;background:var(--gold);color:#26262b;font-weight:700}
+.kinds{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.kinds button{border:2px solid #ffffff80;background:none;border-radius:22px;padding:0 15px;font-weight:600;font-size:16px}.kinds button[aria-pressed=true]{background:#fff;border-color:#fff;color:#26262b}
+@media(max-width:640px){.ask{grid-template-columns:minmax(0,1fr)}.go{width:100%}}
+</style>
+<header class="band top"><div class="in">
+<div class="bar"><div class="brand"><svg width="44" height="40" viewBox="0 0 44 40" aria-hidden="true"><path d="M3 3h24v18H14l-7 7v-7H3z" fill="#df5238"/><path d="M17 13h24v18h-4v7l-7-7H17z" fill="#f0b63a"/><path d="M29 17v10M24 22h10" stroke="#26262b" stroke-width="3" stroke-linecap="round"/></svg>CareConnect</div><div class="langs" id="langs" role="group" aria-label="Language"></div></div>
+<h1 data-t="title">Find care near you</h1><p class="lead" data-t="lead">Type what you need in your own words. Spelling doesn’t have to be perfect.</p>
+<form class="ask" id="form"><label><span data-t="what">What do you need?</span><input id="q" autocomplete="off" enterkeyhint="search"></label><label><span data-t="where">City or ZIP code</span><input id="place" autocomplete="off" enterkeyhint="search"></label><button class="go" id="go" data-t="search">Search</button></form>
+<div class="kinds" id="kinds" role="group"></div></div></header>
+<style>
+.sum{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;justify-content:space-between;margin-bottom:16px}.sum p{color:var(--soft)}.list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}
+.list li{background:var(--card);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:4px}.list small{color:var(--soft);font-size:15px}.act{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:auto;padding-top:8px;align-items:center}.act a{min-height:44px;display:inline-flex;align-items:center;font-weight:700}.act .tel{font-size:19px}
+.note{background:light-dark(#fbe3b0,#4a3c17);border-radius:14px;padding:14px 18px;margin-bottom:16px;max-width:none}.more{margin:18px auto 0;display:block;border:2px solid var(--ink);background:none;border-radius:24px;padding:0 26px;font-weight:700}[hidden]{display:none!important}
+</style>
+<main class="band"><div class="in"><div class="sum"><h2 id="count" aria-live="polite"></h2><p data-t="partial">This list doesn’t have every clinic.</p></div><p class="note" id="note" hidden></p><ul class="list" id="list"></ul><button class="more" id="more" data-t="more" hidden>Show more</button></div></main>
+<style>
+.call{background:var(--gold);color:#26262b}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:26px 48px;align-items:start}.call ul{margin:14px 0 0;padding-inline-start:22px;display:grid;gap:12px}.call li span{display:block;font-size:15px}.show{background:#fff;color:#26262b;border-radius:18px;padding:24px;display:grid;gap:12px}.show b{font:800 clamp(23px,3.4vw,30px)/1.18 Gabarito,'Noto Sans Arabic','Noto Sans SC',sans-serif}.show button{justify-self:start;border:0;border-radius:24px;padding:0 22px;background:#26262b;color:#fff;font-weight:700}
+dialog{border:0;padding:0;width:100vw;height:100vh;max-width:none;max-height:none;background:#fff;color:#26262b}dialog div{min-height:100%;display:grid;align-content:center;gap:28px;padding:7vw}dialog b{font:800 clamp(34px,8vw,76px)/1.1 Gabarito,sans-serif}dialog p{font-size:clamp(19px,3vw,28px);max-width:none}dialog button{justify-self:start;border:0;border-radius:26px;padding:0 28px;min-height:52px;background:#26262b;color:#fff;font-weight:700}
+</style>
+<section class="band call"><div class="in two"><div><h2 data-t="callTitle">Before you go, call and ask</h2><ul id="asks"></ul></div><div class="show"><h3 data-t="cardTitle">Show this at the front desk</h3><b lang="en" dir="ltr" id="cardEn"></b><p id="cardMe"></p><button id="big" type="button" data-t="big">Make it full screen</button></div></div></section>
+<style>.pay{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:26px 36px;margin-top:22px}.pay div{border-top:4px solid var(--teal);padding-top:14px;display:grid;gap:8px;align-content:start}.pay strong{font-size:19px}.end{background:light-dark(#26262b,#0c1413);color:#fff}.end a{color:#fff}.end p+p{margin-top:12px}.end .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px 48px}</style>
+<section class="band"><div class="in"><h2 data-t="payTitle">No insurance, or worried about the cost?</h2><div class="pay" id="pay"></div></div></section>
+<footer class="band end"><div class="in"><div><p><b data-t="emergency">In an emergency, call 911.</b></p><p data-t="crisis">For a mental health crisis, call or text 988 at any time.</p></div><div><p data-t="about">CareConnect is a student project from the Charlotte area. It isn’t run by the government and doesn’t give medical advice.</p><p data-t="source">Listings come from the public NPPES provider registry, saved in October 2025. Phone numbers and addresses may have changed.</p></div></div></footer>
+<dialog id="dlg"><div><b lang="en" dir="ltr" id="dlgEn"></b><p id="dlgMe"></p><button type="button" id="shut" data-t="close">Close</button></div></dialog>
+<script src="words.js"></script><script src="finder.js"></script>
+<script>{
+const $=i=>document.getElementById(i),W=self.CARE_WORDS,LANGS=Object.keys(W),KINDS=['family','child','dentist','women','mental','urgent','therapy','pharmacy'];
+let S={lang:'en',q:'',place:'',kind:'',n:20},find=null;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),t=k=>W[S.lang][k]??W.en[k],fill=(s,o)=>s.replace(/\{(\w+)\}/g,(_,k)=>o[k]);
+const cap=s=>s.replace(/(^| )\p{L}/gu,c=>c.toUpperCase());
+function words(){
+  document.documentElement.lang=S.lang==='zh'?'zh-Hans':S.lang;document.documentElement.dir=t('dir');
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));$('q').placeholder=t('whatEx');$('place').placeholder='Charlotte, 28078';
+  $('langs').innerHTML=LANGS.map(l=>`<button type="button" lang="${l}" id="lang-${l}" aria-pressed="${l===S.lang}">${W[l].name}</button>`).join('');
+  $('kinds').setAttribute('aria-label',t('what'));$('kinds').innerHTML=KINDS.map(k=>`<button type="button" id="kind-${k}" aria-pressed="${k===S.kind}">${esc(t('kinds')[k])}</button>`).join('');
+  $('asks').innerHTML=W.en.asks.map((a,i)=>`<li>${S.lang==='en'?'':`<b>${esc(t('asks')[i])}</b>`}<span lang="en" dir="ltr"${S.lang==='en'?' style="font-size:18px"':''}>${esc(a)}</span></li>`).join('');
+  const en=S.lang==='en'?W.en.cardEn:fill(W.en.cardOther,{language:W[S.lang].english});$('cardEn').textContent=$('dlgEn').textContent=en;$('cardMe').textContent=$('dlgMe').textContent=t('cardMe');
+  $('pay').innerHTML=t('pay').map(([h,p,l],i)=>`<div><strong>${esc(h)}</strong><p>${esc(p)}</p><a href="${W.links[i][0]}" target="_blank" rel="noopener">${esc(l)}</a>${W.links[i][1]?`<a href="tel:${W.links[i][1]}"><bdi dir="ltr">${W.links[i][1]}</bdi></a>`:''}</div>`).join('');
+}
+function draw(){
+  if(!find)return;const r=find.search({q:S.q,city:S.place,category:S.kind||undefined,limit:S.n}),u=r.understood,asked=S.q.trim()||S.place.trim()||S.kind;
+  $('count').textContent=!asked?t('start'):fill(t('count'),{n:r.total.toLocaleString(S.lang)});
+  const where=u.zip||(u.city?cap(u.city):''),msg=!asked?'':r.unknownPlace?fill(t('unknown'),{place:S.place.trim()}):r.nearby?fill(t('nearby'),{place:where}):!r.total?t('none'):'';
+  $('note').hidden=!msg;$('note').textContent=msg;
+  $('list').innerHTML=r.results.map(p=>{const map='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([p.name,p.address,p.city,'NC',p.zip].filter(Boolean).join(', '));
+    return `<li><h3><bdi>${esc(p.name)}</bdi></h3><small><bdi>${esc(p.specialty)}</bdi></small><small><bdi>${esc([p.address,p.city,p.zip].filter(Boolean).join(', '))}</bdi></small><div class="act">${p.phone?`<a class="tel" href="tel:${p.phone}"><bdi dir="ltr">${p.phone}</bdi></a>`:''}<a href="${map}" target="_blank" rel="noopener">${esc(t('map'))}</a></div></li>`}).join('');
+  $('more').hidden=r.total<=S.n;
+}
+const all=()=>{words();draw()},set=o=>{Object.assign(S,{n:20},o);try{localStorage.setItem('careconnect-lang',S.lang)}catch{}all()};
+$('langs').onclick=e=>{const b=e.target.closest('button');if(b){const l=b.lang;try{history.replaceState(null,'','#'+l)}catch{}set({lang:l,n:S.n});$('lang-'+l).focus()}};
+$('kinds').onclick=e=>{const b=e.target.closest('button');if(b){const k=b.id.slice(5);$('q').value='';set({q:'',kind:S.kind===k?'':k});$('kind-'+k).focus()}};
+let wait;const typed=()=>{const q=$('q').value;set({q,place:$('place').value,kind:q.trim()?'':S.kind})};for(const i of['q','place'])$(i).oninput=()=>{clearTimeout(wait);wait=setTimeout(typed,200)};
+$('form').onsubmit=e=>{e.preventDefault();clearTimeout(wait);typed();$('count').scrollIntoView({block:'start'})};
+$('more').onclick=()=>{S.n+=20;draw()};$('big').onclick=()=>$('dlg').showModal();$('shut').onclick=()=>$('dlg').close();
+addEventListener('hashchange',()=>{const l=location.hash.slice(1);if(W[l]&&l!==S.lang)set({lang:l})});
+const boot=d=>{let l=location.hash.slice(1);if(!W[l])try{l=localStorage.getItem('careconnect-lang')}catch{}if(!W[l])l=(navigator.languages||[]).map(x=>x.slice(0,2)).find(x=>W[x]);
+  S={...S,place:'Charlotte',kind:'family',...(d||{}),lang:d?.lang||l||'en'};$('q').value=S.q;$('place').value=S.place;all();
+  fetch('listings.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(x=>{find=CareFinder.create(x);draw()}).catch(()=>{$('count').textContent=t('broken')})};
+self.claude?.hot?.snapshot?.(()=>S);self.claude?.hot?.ready?self.claude.hot.ready(boot):boot(self.claude?.hot?.data);
+}</script></body></html>

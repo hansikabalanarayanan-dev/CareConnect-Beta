@@ -4,7 +4,7 @@
     "signupTitle": "创建账户",
     "signupIntro": "创建您的账户并选择您偏好的语言以开始使用。",
     "welcomeIntro": "找到理解您的医疗服务提供者。我们数据库中的所有提供者均接受 Medicare 和 Medicaid，并提供多种语言的翻译服务。请在下方字段中输入专科以进行搜索。",
-    "landingIntro": "找到理解您的医疗服务提供者。我们数据库中的所有提供者均接受 Medicare 和 Medicaid，并提供多种语言的翻译服务。请在下方字段中输入专科以进行搜索。",
+    "landingIntro": "在北卡罗来纳州寻找医疗服务。可按专科、诊所名称、城市或邮政编码搜索。去之前请先打电话，询问保险、费用和口译服务。",
     "findProviders": "找到理解您的医疗服务提供者。在下面输入任意字段进行搜索。",
     "insurance": "保险",
     "specialty": "专科",
@@ -145,5 +145,23 @@
         "clinic_center": "诊所/中心",
         "dermatology": "皮肤科",
         "pharmacist": "药剂师"
-    }
+    },
+    "delete": "删除",
+    "deleteAppointment": "删除预约",
+    "deleteConfirmTitle": "要删除此预约吗？",
+    "deleteConfirmBody": "此操作无法撤销。",
+    "close": "关闭",
+    "lastSignedIn": "上次登录",
+    "noResults": "没有结果。请换个词或试试附近的城市。",
+    "retry": "重试",
+    "searchFailed": "搜索失败。请检查网络连接后重试。",
+    "searchTimeout": "搜索时间过长，请重试。",
+    "privacyTitle": "隐私与数据",
+    "privacyIntro": "本应用会在您的手机上保存少量信息。",
+    "privacyOutro": "您可以在“设置”中删除账户来清除这些信息。提醒在手机上生成，不会离开您的手机。",
+    "storedKeys": "保存的内容",
+    "storedUser": "您的用户名、语言和您写的健康备注。健康备注属于隐私，请不要写下您不希望拿到您手机的人看到的内容。",
+    "storedPassword": "您的密码，保存在手机的安全存储中。",
+    "storedToken": "您已登录的标记。",
+    "storedAppointments": "您添加的预约。"
 }

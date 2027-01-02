@@ -4,7 +4,7 @@
     "signupTitle": "Créer un compte",
     "signupIntro": "Créez votre compte et choisissez votre langue préférée pour commencer.",
     "welcomeIntro": "Trouvez des prestataires de santé qui vous comprennent. Tous les prestataires de notre base de données acceptent Medicare et Medicaid et proposent des services de traduction dans de nombreuses langues. Entrez une spécialité dans le champ ci-dessous pour rechercher.",
-    "landingIntro": "Trouvez des prestataires de santé qui vous comprennent. Tous les prestataires de notre base de données acceptent Medicare et Medicaid et proposent des services de traduction dans de nombreuses langues. Entrez une spécialité dans le champ ci-dessous pour rechercher.",
+    "landingIntro": "Trouvez des soins en Caroline du Nord. Cherchez par spécialité, nom de clinique, ville ou code postal. Appelez avant de venir pour demander l’assurance acceptée, le prix et un interprète.",
     "findProviders": "Trouvez des prestataires de santé qui vous comprennent. Entrez les champs ci-dessous pour rechercher.",
     "insurance": "Assurance",
     "specialty": "Spécialité",
@@ -145,5 +145,23 @@
         "clinic_center": "Clinique/Centre",
         "dermatology": "Dermatologie",
         "pharmacist": "Pharmacien"
-    }
+    },
+    "delete": "Supprimer",
+    "deleteAppointment": "Supprimer le rendez-vous",
+    "deleteConfirmTitle": "Supprimer ce rendez-vous ?",
+    "deleteConfirmBody": "Cette action est définitive.",
+    "close": "Fermer",
+    "lastSignedIn": "Dernière connexion",
+    "noResults": "Aucun résultat. Essayez un autre mot ou une ville proche.",
+    "retry": "Réessayer",
+    "searchFailed": "La recherche n’a pas fonctionné. Vérifiez votre connexion et réessayez.",
+    "searchTimeout": "La recherche prend trop de temps. Veuillez réessayer.",
+    "privacyTitle": "Confidentialité et données",
+    "privacyIntro": "Cette application enregistre quelques informations sur votre téléphone.",
+    "privacyOutro": "Vous pouvez supprimer votre compte dans les Paramètres pour les effacer. Les rappels sont créés sur votre téléphone et n’en sortent pas.",
+    "storedKeys": "Ce qui est enregistré",
+    "storedUser": "Votre nom d’utilisateur, votre langue et vos notes de santé. Ces notes sont privées : n’écrivez rien que vous ne voudriez pas voir lu par quelqu’un qui tient votre téléphone.",
+    "storedPassword": "Votre mot de passe, dans le stockage sécurisé du téléphone.",
+    "storedToken": "L’indication que vous êtes connecté.",
+    "storedAppointments": "Les rendez-vous que vous ajoutez."
 }

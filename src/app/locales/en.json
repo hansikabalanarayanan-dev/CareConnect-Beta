@@ -4,7 +4,7 @@
     "signupTitle": "Create an account",
     "signupIntro": "Create your account and choose your preferred language to get started.",
     "welcomeIntro": "Find healthcare providers who understand you. Care Connect helps you find equitable, affordable care.",
-    "landingIntro": "Find healthcare providers who understand you. All providers in our database accept Medicare and Medicaid and offer translation services in many languages. Enter a specialty in the field below to search.",
+    "landingIntro": "Find care in North Carolina. Search by specialty, clinic name, city or ZIP code. Call before you go to ask about insurance, cost and interpreters.",
     "findProviders": "Find healthcare providers who understand you. Enter any fields below to search.",
     "insurance": "Insurance",
     "specialty": "Specialty",
@@ -145,5 +145,23 @@
         "clinic_center": "Clinic/Center",
         "dermatology": "Dermatology",
         "pharmacist": "Pharmacist"
-    }
+    },
+    "delete": "Delete",
+    "deleteAppointment": "Delete appointment",
+    "deleteConfirmTitle": "Delete this appointment?",
+    "deleteConfirmBody": "This cannot be undone.",
+    "close": "Close",
+    "lastSignedIn": "Last signed in",
+    "noResults": "No results. Try another word or a nearby city.",
+    "retry": "Try again",
+    "searchFailed": "Search did not work. Check your connection and try again.",
+    "searchTimeout": "Search is taking too long. Please try again.",
+    "privacyTitle": "Privacy and data",
+    "privacyIntro": "This app saves a small amount of information on your phone.",
+    "privacyOutro": "You can delete your account in Settings to remove it. Reminders are made on your phone and do not leave it.",
+    "storedKeys": "What is saved",
+    "storedUser": "Your username, language and any health notes you write. Health notes are private, so do not write anything you would not want someone holding your phone to read.",
+    "storedPassword": "Your password, in your phone's secure storage.",
+    "storedToken": "A note that you are logged in.",
+    "storedAppointments": "The appointments you add."
 }
